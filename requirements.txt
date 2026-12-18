@@ -1,0 +1,16 @@
+# 主程式（h3_batch.py / postprod.py）
+openpyxl
+playwright
+numpy
+opencv-python
+faster-whisper
+pypinyin
+imageio-ffmpeg
+
+# Google 雲端分鏡表同步、素材上傳
+google-api-python-client
+google-auth
+google-auth-oauthlib
+
+# h3_web.py 只用 Python 內建模組
+# 貓叫偵測（選用）要裝在 ComfyUI 內建的 python：panns-inference torchlibrosa

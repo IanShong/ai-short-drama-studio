@@ -1,0 +1,26 @@
+{
+  "_說明": "複製這個檔案改名成 config.json 再填寫。config.json 不會被上傳到 GitHub。相對路徑以程式所在資料夾為基準；Windows 路徑請用 / 或 \\\\。",
+
+  "projects_root": "projects",
+  "default_project": "範例專案",
+
+  "comfy_dir": "C:/path/to/ComfyUI_windows_portable/ComfyUI",
+  "comfy_url": "http://127.0.0.1:8188",
+  "comfy_start_bat": "C:/path/to/ComfyUI_windows_portable/run_nvidia_gpu_stable.bat",
+  "workflow_file": "",
+  "director_template": "templates/director_api_template.json",
+  "failed_720_dir": "",
+  "voice_workflow": "C:/path/to/Qwen3TTS_workflow/VoiceDesign_1.7B_API.json",
+
+  "drive_folder_id": "",
+  "effect_sheet_id": "",
+  "service_account_key_files": ["C:/path/to/secrets/service-account.json"],
+  "oauth_client_file": "C:/path/to/secrets/oauth-client.json",
+  "oauth_token_file": "C:/path/to/secrets/oauth-token.json",
+
+  "claude_exe": "",
+  "agy_exe": "",
+  "skill_file": "shortstory_maker.md",
+  "conflict_report_file": "規則衝突回報.txt",
+  "sfx_dir": "音效庫"
+}

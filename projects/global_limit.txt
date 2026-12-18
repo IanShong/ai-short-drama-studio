@@ -1,0 +1,6 @@
+# 全域 limit：一行一項，英文，只寫不想出現的東西。所有專案生成時都會加上。
+# 基本項（2026-11-30）：只放正文沒辦法用正面描述擋的東西。limit 對照測試的那 1 支改用 global_limit_ab_backup.txt
+subtitles
+blocky proxy figures
+translucent ghost figure
+duplicate person

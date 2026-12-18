@@ -1,0 +1,43 @@
+# 個人設定與金鑰（金鑰請放在 repo 外面）
+config.json
+*service-account*.json
+*-storyboard.json
+*oauth*.json
+credentials*.json
+token*.json
+.env
+
+# 網頁功能表執行時產生
+_web_token.txt
+_web_port.txt
+_web_log.txt
+_web_queue.json
+h3_web/_翻譯快取.json
+
+# 執行時產生的紀錄
+審片判斷紀錄.json
+修正經驗.json
+shortstory_maker.md
+規則衝突回報.txt
+global_limit_ab_backup.txt
+
+# 專案素材（只保留全域 limit 範例）
+projects/*
+!projects/global_limit.txt
+
+# 素材庫與媒體檔
+音效庫/
+配樂庫/
+配音庫/
+_備份/
+_to_delete/
+*.mp4
+*.mkv
+*.mov
+*.wav
+*.mp3
+*.safetensors
+
+# Python
+__pycache__/
+*.pyc

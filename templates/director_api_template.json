@@ -1,0 +1,274 @@
+{
+  "1": {
+    "inputs": {
+      "unet_name": "Sulphur3_SingularityV2_TriPRISM_TurboFusion_realism_pruned_w6a8_g32.safetensors",
+      "weight_dtype": "default"
+    },
+    "class_type": "UNETLoader",
+    "_meta": {
+      "title": "載入擴散模型"
+    }
+  },
+  "2": {
+    "inputs": {
+      "PowerLoraLoaderHeaderWidget": {
+        "type": "PowerLoraLoaderHeaderWidget"
+      },
+      "lora_1": {
+        "on": false,
+        "lora": "H3_Combat_V2.safetensors",
+        "strength": 0.5
+      },
+      "lora_2": {
+        "on": true,
+        "lora": "Motion_Repair_V2.safetensors",
+        "strength": 0.7
+      },
+      "➕ Add Lora": "",
+      "model": [
+        "1",
+        0
+      ]
+    },
+    "class_type": "Power Lora Loader (rgthree)",
+    "_meta": {
+      "title": "Power Lora Loader (rgthree)"
+    }
+  },
+  "3": {
+    "inputs": {
+      "shift_video": 10.0,
+      "shift_audio": 3.0,
+      "model": [
+        "2",
+        0
+      ]
+    },
+    "class_type": "MiniMaxH3SigmaShift",
+    "_meta": {
+      "title": "MiniMax H3 Sigma Shift",
+      "cnr_id": "comfy-core",
+      "ver": "0.36.0"
+    }
+  },
+  "4": {
+    "inputs": {
+      "attention": "comfy kitchen attention",
+      "model": [
+        "3",
+        0
+      ]
+    },
+    "class_type": "ModelAttentionBackend",
+    "_meta": {
+      "title": "模型注意力後端"
+    }
+  },
+  "5": {
+    "inputs": {
+      "selection": "sol-attn",
+      "selection.tau": 1.2,
+      "start_percent": 0.2,
+      "end_percent": 0.9,
+      "dense_blocks": "",
+      "min_tokens": 4096,
+      "extra_tokens": 0,
+      "sink_conditioning": "exact_kv_and_rows",
+      "verbose": true,
+      "model": [
+        "4",
+        0
+      ]
+    },
+    "class_type": "BlockSparseAttention",
+    "_meta": {
+      "title": "原生 Sol-Attn｜取代注意力覆寫",
+      "cnr_id": "comfy-core"
+    }
+  },
+  "6": {
+    "inputs": {
+      "scheduler": "simple",
+      "steps": 6,
+      "denoise": 1.0,
+      "model": [
+        "5",
+        0
+      ]
+    },
+    "class_type": "BasicScheduler",
+    "_meta": {
+      "title": "BasicScheduler"
+    }
+  },
+  "7": {
+    "inputs": {
+      "clip_name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+      "type": "minimax",
+      "device": "default"
+    },
+    "class_type": "CLIPLoader",
+    "_meta": {
+      "title": "載入 CLIP"
+    }
+  },
+  "8": {
+    "inputs": {
+      "vae_name": "minimax_h3_video_vae_int8_convrot.safetensors"
+    },
+    "class_type": "VAELoader",
+    "_meta": {
+      "title": "Load Video VAE"
+    }
+  },
+  "9": {
+    "inputs": {
+      "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
+    },
+    "class_type": "VAELoader",
+    "_meta": {
+      "title": "Load Audio VAE"
+    }
+  },
+  "10": {
+    "inputs": {
+      "bd_grp_selflift_sample": "渐进采样",
+      "split_mode": "highres_steps",
+      "highres_steps": 2,
+      "transition_step": 6,
+      "lowres_scale": 0.5,
+      "sampler_mode": "euler",
+      "native_low_carry": true,
+      "bd_grp_selflift_lift": "提升 / 3D",
+      "latent_upscale_model": "minimax_h3_latent_upscaler_3d_conv_v1_bf16.safetensors",
+      "latent_upsample": "bilinear",
+      "rho": 0.0,
+      "w_min": 0.5,
+      "w_max": 1.0,
+      "enable_latent_chunking": true,
+      "bd_grp_selflift_tile": "高清分块",
+      "enable_tiling": true,
+      "tile_count": 3,
+      "tile_overlap": 64
+    },
+    "class_type": "MiniMaxH3DirectorSelfLift",
+    "_meta": {
+      "title": "SelfLift｜漸進一採（低清 4 步＋高清 2 步）"
+    }
+  },
+  "11": {
+    "inputs": {
+      "task_type": "r2v — 参考主体生视频(Reference to Video)",
+      "global_prompt": "",
+      "bd_grp_sample": "采样设置",
+      "cfg": 1.0,
+      "seed": 76209214466163,
+      "frame_rate": 24.0,
+      "width": 1280,
+      "height": 720,
+      "ref_max_size": 1024,
+      "total_frames": 637,
+      "timeline_data": "",
+      "bd_grp_advanced": "高级采样",
+      "steps": 8,
+      "sampler": "res_multistep",
+      "scheduler": "simple",
+      "shift_video": 12.0,
+      "shift_audio": 3.0,
+      "export_source_images": false,
+      "export_pre_face_refine": false,
+      "bd_grp_perf": "性能",
+      "clear_vram_between_segments": true,
+      "clear_vram_before_refine": true,
+      "clear_vram_before_face_refine": true,
+      "cache_frames_codec": "raw",
+      "cache_name": "",
+      "clear_vram_before_decode": true,
+      "minimax_director_ui": "",
+      "model": [
+        "5",
+        0
+      ],
+      "video_vae": [
+        "8",
+        0
+      ],
+      "audio_vae": [
+        "9",
+        0
+      ],
+      "clip": [
+        "7",
+        0
+      ],
+      "selflift": [
+        "10",
+        0
+      ],
+      "sigmas": [
+        "6",
+        0
+      ]
+    },
+    "class_type": "MiniMaxH3Director",
+    "_meta": {
+      "title": "MiniMaxH3Director"
+    },
+    "is_changed": [
+      "seg_0000.pre.av.pt:1796115301771923800:18262157|seg_0000.pre.handoff.json:1796115301779508500:91|seg_0000.pre.low.pt:1796115301786786000:4617877|seg_0000.pre.meta.json:1796115301776483600:7222|seg_0001.pre.av.pt:1796120052572871200:14377101|seg_0001.pre.handoff.json:1796120052580208500:91|seg_0001.pre.low.pt:1796120052587876400:3635861|seg_0001.pre.meta.json:1796120052577545500:7458|seg_0002.pre.av.pt:1796115705784445200:14377101|seg_0002.pre.handoff.json:1796115705790672400:91|seg_0002.pre.low.pt:1796115705797409200:3635861|seg_0002.pre.meta.json:1796115705789132100:9255|seg_0003.pre.av.pt:1796115906821341700:14377101|seg_0003.pre.handoff.json:1796115906828439300:91|seg_0003.pre.low.pt:1796115906835548300:3635861|seg_0003.pre.meta.json:1796115906824384700:9827|seg_0004.pre.av.pt:1796116100391084200:12434317|seg_0004.pre.handoff.json:1796116100397263300:91|seg_0004.pre.low.pt:1796116100404383400:3144597|seg_0004.pre.meta.json:1796116100394222700:8433"
+    ]
+  },
+  "12": {
+    "inputs": {
+      "fps": [
+        "11",
+        2
+      ],
+      "bit_depth": 8,
+      "color_space": "sRGB",
+      "chroma_subsampling": "auto",
+      "codec": "none",
+      "images": [
+        "11",
+        0
+      ],
+      "audio": [
+        "11",
+        1
+      ]
+    },
+    "class_type": "CreateVideo",
+    "_meta": {
+      "title": "建立影片"
+    }
+  },
+  "13": {
+    "inputs": {
+      "filename_prefix": "video/H3導演台",
+      "format": "mp4",
+      "format.codec": "h264",
+      "format.codec.encoding": "auto",
+      "codec": "auto",
+      "video": [
+        "12",
+        0
+      ]
+    },
+    "class_type": "SaveVideo",
+    "_meta": {
+      "title": "儲存影片"
+    }
+  },
+  "14": {
+    "inputs": {
+      "source": [
+        "11",
+        5
+      ]
+    },
+    "class_type": "PreviewAny",
+    "_meta": {
+      "title": "Director 运行报告"
+    }
+  }
+}
