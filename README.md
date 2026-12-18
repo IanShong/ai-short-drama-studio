@@ -1,3 +1,7 @@
+## Demo
+
+[![Watch the demo](https://img.youtube.com/vi/s_lWOCuANFk/maxresdefault.jpg)](https://www.youtube.com/watch?v=s_lWOCuANFk))
+
 # AI Short Drama Studio
 
 An end-to-end pipeline that turns a Google Sheets storyboard into an AI-generated short drama. It generates each shot with ComfyUI (MiniMax H3), reviews every clip automatically, rewrites prompts that fail, and finishes with TTS dubbing, music, subtitles and a CapCut-ready timeline.
